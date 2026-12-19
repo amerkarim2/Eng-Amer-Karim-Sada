@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — Sada | صدى: مزيج أصوات الليل</title>
+<meta name="description" content="Sada من Eng Amer Karim: اخلط أصوات الليل اللي بتتولّد في متصفحك — مطر، هوا، نار، وهمس المدينة — واحفظ مزيجك.">
+<style>
+:root{--bg:#05080f;--panel:rgba(14,20,32,.84);--line:rgba(140,170,210,.2);--ink:#e8f0fb;--dim:#93a6c0;--rain:#6fc3ff;--fire:#ffa24b;--wind:#9be0c8;--city:#b9a6ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#05080f;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:20;background:rgba(5,8,15,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;min-width:0}
+.logo{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg,var(--rain),var(--wind),var(--fire),var(--city),var(--rain));box-shadow:0 0 20px rgba(111,195,255,.35);flex:none}
+h1{font-size:15.5px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11.5px;color:var(--dim)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+nav button.on{color:#03101f;background:linear-gradient(135deg,var(--rain),#2a6fa8);font-weight:800}
+nav button:hover{color:var(--ink)}
+main{flex:1;max-width:1000px;margin:0 auto;padding:16px;width:100%}
+section{display:none;animation:f .4s ease}
+section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:6px 0 4px}
+.lead{color:var(--dim);font-size:13.5px;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(10px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.mixer{margin-top:6px}
+.layer{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.layer .nm{width:104px;font-size:13px}
+.layer .nm small{display:block;font-size:10.5px;color:var(--dim)}
+.layer input[type=range]{flex:1;accent-color:var(--rain)}
+.layer .val{width:38px;text-align:left;font-size:12px;color:var(--dim)}
+button.go{width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--rain),#2a6fa8);color:#03101f;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+button.go.stop{background:linear-gradient(135deg,var(--fire),#b96a25);color:#1a0d02}
+.presets{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.presets button{flex:1;min-width:92px;background:rgba(8,14,24,.9);border:1px solid var(--line);color:var(--ink);padding:9px;border-radius:11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.presets button:hover{border-color:var(--rain);color:var(--rain)}
+.kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kv div{flex:1;min-width:84px;background:rgba(8,14,24,.7);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.kv b{display:block;font-size:17px;color:var(--rain)}
+.kv span{font-size:10px;color:var(--dim)}
+.visual{height:150px;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+#viz{display:block;width:100%;height:100%}
+.list{max-height:320px;overflow:auto;margin-top:8px}
+.row{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px;background:rgba(8,14,24,.6);font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.row .m{font-size:11px;color:var(--dim)}
+.mini{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:5px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
+.mini:hover{color:var(--rain);border-color:var(--rain)}
+.empty{color:var(--dim);font-size:12.5px;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:12px}
+label{display:block;font-size:12px;color:var(--dim);margin:10px 0 4px}
+input[type=number]{width:100%;background:rgba(8,14,24,.9);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px;font-size:14px;font-family:inherit}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:14px;text-align:center;color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="shell">
+<header>
+  <div class="bar">
+    <div class="brand"><div class="logo"></div><div style="min-width:0"><h1>Eng Amer Karim — Sada</h1><div class="tag">صدى · مزيج أصوات الليل</div></div></div>
+    <nav id="nav">
+      <button data-s="mix" class="on">المزيج</button>
+      <button data-s="saved">مزاجاتي</button>
+      <button data-s="about">عن الموقع</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s-mix" class="on">
+    <h2>اخلط ليلتك</h2>
+    <p class="lead">أربع طبقات صوت بتتولّد في متصفحك — مفيش تسجيلات ولا ملفات. حرّك كل طبقة واعمل اللي يريحك.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="mixer">
+          <div class="layer"><span class="nm">مطر<small>حبيبات على الشباك</small></span><input type="range" id="rain" min="0" max="100" value="45"><span class="val" id="vRain">45</span></div>
+          <div class="layer"><span class="nm">هوا<small>هبّة باردة</small></span><input type="range" id="wind" min="0" max="100" value="30"><span class="val" id="vWind">30</span></div>
+          <div class="layer"><span class="nm">نار<small>خشب بيتكسر</small></span><input type="range" id="fire" min="0" max="100" value="15"><span class="val" id="vFire">15</span></div>
+          <div class="layer"><span class="nm">همس المدينة<small>بعيد جداً</small></span><input type="range" id="city" min="0" max="100" value="20"><span class="val" id="vCity">20</span></div>
+        </div>
+        <button class="go" id="play">شغّل المزيج</button>
+        <div class="presets">
+          <button data-p="night">ليلة مطر</button>
+          <button data-p="quiet">هدوء تام</button>
+          <button data-p="warm">دفء</button>
+          <button data-p="far">بعيد</button>
+        </div>
+        <div class="kv">
+          <div><b id="kTime">0:00</b><span>مدة التشغيل</span></div>
+          <div><b id="kMixes">0</b><span>مزيج محفوظ</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:15px;margin-top:0">شكّل الليل</h2>
+        <div class="visual"><canvas id="viz"></canvas></div>
+        <label>مؤقت نوم (دقيقة، 0 = مفتوح)</label>
+        <input type="number" id="timer" min="0" max="180" value="0">
+        <button class="mini" id="saveMix" style="margin-top:10px">احفظ المزيج ده</button>
+        <p class="lead" style="margin-top:12px;font-size:12.5px">الصوت بيتولّد من نويز مفلتر بطبقات مختلفة، فكل طبقة ليها شخصية: المطر حاد، الهوا واطي، النار متقطع، والمدينة همس بعيد.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-saved">
+    <h2>مزاجاتي</h2>
+    <p class="lead">كل مزيج بتحفظه بيتحفظ بإعداداته، وتقدر ترجعله في أي وقت.</p>
+    <div class="card"><div class="list" id="list"></div></div>
+  </section>
+
+  <section id="s-about">
+    <h2>عن الموقع</h2>
+    <p class="lead">صدى: ماكينة أصوات صغيرة لليل.</p>
+    <div class="card">
+      <p style="margin-top:0">كل طبقة عبارة عن بافر نويز بيتكرر، بيدخل على فلتر بنوع وتردد مختلفين، ومستوى كل طبقة بيتحكم فيه لوحده. النتيجة مزيج بيتغير مع حركة المؤشرات من غير أي ملف صوتي.</p>
+      <p>الرسم على Canvas بيتحرك مع مستويات الطبقات. المزاجات محفوظة على جهازك في localStorage.</p>
+      <p style="color:var(--dim);font-size:12.5px;margin-bottom:0">Eng Amer Karim — Sada</p>
+    </div>
+  </section>
+</main>
+<footer>Eng Amer Karim — Sada · كل حاجة بتتولّد في متصفحك.</footer>
+</div>
+<script>
+"use strict";
+var nav=document.getElementById("nav");
+function show(n){
+  [].forEach.call(document.querySelectorAll("main section"),function(s){ s.classList.toggle("on",s.id==="s-"+n); });
+  [].forEach.call(nav.children,function(b){ b.classList.toggle("on",b.dataset.s===n); });
+  if(n==="mix") sizeViz();
+  if(n==="saved") renderSaved();
+  blip(500);
+}
+nav.onclick=function(e){ if(e.target.dataset.s) show(e.target.dataset.s); };
+
+var actx=null, playing=false, layers={}, started=0, tickTimer=null, sleepTimer=null;
+function ac(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(actx&&actx.state==="suspended") actx.resume(); return actx; }
+function blip(f){ try{ var a=ac(); if(!a) return;
+  var o=a.createOscillator(), g=a.createGain(); o.type="sine"; o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,a.currentTime); g.gain.exponentialRampToValueAtTime(.04,a.currentTime+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.6);
+  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+.65); }catch(e){} }
+
+function noiseBuffer(a,seconds){
+  var len=a.sampleRate*seconds, b=a.createBuffer(1,len,a.sampleRate), d=b.getChannelData(0);
+  for(var i=0;i<len;i++) d[i]=Math.random()*2-1;
+  return b;
+}
+var SPEC={
+  rain:{type:"highpass",freq:1800,q:0.6,gain:0.5},
+  wind:{type:"lowpass",freq:420,q:0.8,gain:0.55},
+  fire:{type:"bandpass",freq:900,q:1.2,gain:0.45},
+  city:{type:"lowpass",freq:220,q:0.9,gain:0.5}
+};
+function startMix(){
+  var a=ac(); if(!a) return;
+  if(playing) return;
+  var buf=noiseBuffer(a,3);
+  Object.keys(SPEC).forEach(function(k){
+    var sp=SPEC[k];
+    var src=a.createBufferSource(); src.buffer=buf; src.loop=true;
+    var f=a.createBiquadFilter(); f.type=sp.type; f.frequency.value=sp.freq; f.Q.value=sp.q;
+    var g=a.createGain(); g.gain.value=(parseInt(document.getElementById(k).value,10)/100)*sp.gain;
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+    layers[k]={src:src,filt:f,gain:g};
+  });
+  playing=true; started=Date.now();
+  var b=document.getElementById("play"); b.textContent="اقفل المزيج"; b.classList.add("stop");
+  clearInterval(tickTimer);
+  tickTimer=setInterval(function(){
+    var s=Math.floor((Date.now()-started)/1000);
+    document.getElementById("kTime").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  },500);
+  var mins=parseInt(document.getElementById("timer").value,10)||0;
+  if(mins>0){ clearTimeout(sleepTimer); sleepTimer=setTimeout(function(){ stopMix(); },mins*60000); }
+}
+function stopMix(){
+  if(!playing) return;
+  Object.keys(layers).forEach(function(k){ try{ layers[k].src.stop(); }catch(e){} });
+  layers={}; playing=false; clearInterval(tickTimer); clearTimeout(sleepTimer);
+  var b=document.getElementById("play"); b.textContent="شغّل المزيج"; b.classList.remove("stop");
+}
+document.getElementById("play").onclick=function(){ if(playing) stopMix(); else startMix(); };
+["rain","wind","fire","city"].forEach(function(k){
+  var inp=document.getElementById(k);
+  inp.oninput=function(){
+    var v=parseInt(inp.value,10);
+    document.getElementById("v"+k.charAt(0).toUpperCase()+k.slice(1)).textContent=v;
+    if(layers[k]&&actx) layers[k].gain.gain.setTargetAtTime((v/100)*SPEC[k].gain,actx.currentTime,.05);
+  };
+});
+var PRESETS={night:{rain:70,wind:35,fire:8,city:18},quiet:{rain:18,wind:22,fire:4,city:6},warm:{rain:12,wind:8,fire:62,city:10},far:{rain:25,wind:55,fire:6,city:45}};
+[].forEach.call(document.querySelectorAll(".presets button"),function(b){
+  b.onclick=function(){
+    var p=PRESETS[b.dataset.p];
+    Object.keys(p).forEach(function(k){ var el=document.getElementById(k); el.value=p[k]; el.oninput(); });
+    blip(560);
+  };
+});
+
+/* visualizer */
+var viz=document.getElementById("viz"), vx=viz.getContext("2d"), bars=[];
+function sizeViz(){ var r=viz.getBoundingClientRect(); viz.width=Math.max(280,Math.round(r.width)); viz.height=Math.max(120,Math.round(r.height)); }
+function drawViz(t){
+  var W=viz.width,H=viz.height;
+  vx.clearRect(0,0,W,H);
+  var g=vx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#071120"); g.addColorStop(1,"#05080f");
+  vx.fillStyle=g; vx.fillRect(0,0,W,H);
+  var keys=["rain","wind","fire","city"], cols=["#6fc3ff","#9be0c8","#ffa24b","#b9a6ff"];
+  var n=64, bw=W/n;
+  for(var i=0;i<n;i++){
+    var v=0;
+    keys.forEach(function(k,ki){
+      var lvl=parseInt(document.getElementById(k).value,10)/100;
+      v+=lvl*(0.35+0.65*Math.abs(Math.sin(t/600+i*(0.22+ki*0.07)+ki)));
+    });
+    v=Math.min(1,v/2.2);
+    var h=v*H*0.86;
+    var col=cols[i%4];
+    vx.fillStyle=col; vx.globalAlpha=.55;
+    vx.fillRect(i*bw+1,H-h,bw-2,h);
+  }
+  vx.globalAlpha=1;
+  requestAnimationFrame(drawViz);
+}
+
+/* saved mixes */
+var KEY="sada_mixes_v1";
+function mixes(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
+function persist(l){ try{ localStorage.setItem(KEY,JSON.stringify(l)); }catch(e){} }
+function renderSaved(){
+  var l=mixes(), box=document.getElementById("list");
+  document.getElementById("kMixes").textContent=l.length;
+  if(!l.length){ box.innerHTML='<div class="empty">لسه مفيش مزاجات. ظبط الطبقات واحفظ.</div>'; return; }
+  box.innerHTML="";
+  l.forEach(function(m,i){
+    var d=document.createElement("div"); d.className="row";
+    d.innerHTML='<div><div>مطر '+m.rain+' · هوا '+m.wind+' · نار '+m.fire+' · مدينة '+m.city+'</div>'+
+      '<div class="m">'+new Date(m.ts).toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+'</div></div>';
+    var wrap=document.createElement("div");
+    var go=document.createElement("button"); go.className="mini"; go.textContent="شغّله";
+    go.onclick=function(){
+      ["rain","wind","fire","city"].forEach(function(k){ var el=document.getElementById(k); el.value=m[k]; el.oninput(); });
+      show("mix"); startMix();
+    };
+    var del=document.createElement("button"); del.className="mini"; del.textContent="حذف"; del.style.marginRight="6px";
+    del.onclick=function(){ var l2=mixes(); l2.splice(i,1); persist(l2); renderSaved(); };
+    wrap.appendChild(go); wrap.appendChild(del);
+    d.appendChild(wrap); box.appendChild(d);
+  });
+}
+document.getElementById("saveMix").onclick=function(){
+  var l=mixes();
+  l.unshift({rain:+document.getElementById("rain").value,wind:+document.getElementById("wind").value,
+    fire:+document.getElementById("fire").value,city:+document.getElementById("city").value,ts:Date.now()});
+  persist(l.slice(0,24)); renderSaved(); blip(700);
+};
+
+/* background */
+var bg=document.getElementById("bg"), bx=bg.getContext("2d"), drops=[];
+function resizeBg(){ bg.width=innerWidth; bg.height=innerHeight; drops=[];
+  for(var i=0;i<50;i++) drops.push({x:Math.random()*bg.width,y:Math.random()*bg.height,l:Math.random()*14+6,v:Math.random()*2+1}); }
+function drawBg(){
+  var g=bx.createLinearGradient(0,0,0,bg.height); g.addColorStop(0,"#05080f"); g.addColorStop(1,"#0a1220");
+  bx.fillStyle=g; bx.fillRect(0,0,bg.width,bg.height);
+  bx.strokeStyle="rgba(111,195,255,.12)"; bx.lineWidth=1;
+  drops.forEach(function(d){
+    d.y+=d.v; if(d.y>bg.height){ d.y=-10; d.x=Math.random()*bg.width; }
+    bx.beginPath(); bx.moveTo(d.x,d.y); bx.lineTo(d.x-2,d.y+d.l); bx.stroke();
+  });
+  requestAnimationFrame(drawBg);
+}
+resizeBg(); drawBg(); sizeViz(); drawViz(0); renderSaved();
+addEventListener("resize",function(){ resizeBg(); sizeViz(); });
+</script>
+</body>
+</html>
